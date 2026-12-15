@@ -1,5 +1,11 @@
 # Auto-uploader
 
+**[Privacy Policy](PRIVACY.md)** · **[Terms of Service](TERMS.md)**
+
+> This tool uses **YouTube API Services**. By using it you agree to the
+> [YouTube Terms of Service](https://www.youtube.com/t/terms). See also the
+> [Google Privacy Policy](http://www.google.com/policies/privacy).
+
 Posts each video to **YouTube, Instagram Reels, Facebook Reels and TikTok** for one brand
 (brand 1 or brand 2) after you approve it.
 
