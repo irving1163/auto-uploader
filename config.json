@@ -1,0 +1,17 @@
+{
+  "graph_api_version": "v23.0",
+
+  "youtube_privacy": "public",
+  "youtube_category_id": 27,
+  "youtube_contains_synthetic_media": false,
+
+  "tiktok_privacy": "SELF_ONLY",
+  "tiktok_is_aigc": true,
+
+  "disabled_platforms": [],
+
+  "brands": {
+    "1": { "youtube": "YT_1", "instagram": "IG_1", "facebook": "FB_1", "tiktok": "TT_1" },
+    "2": { "youtube": "YT_2", "instagram": "IG_2", "facebook": "FB_2", "tiktok": "TT_2" }
+  }
+}
