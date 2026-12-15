@@ -5,13 +5,13 @@ Posts each video to **YouTube, Instagram Reels, Facebook Reels and TikTok** for 
 
 ## How it works
 
-1. **Claude** (a scheduled task) makes the video and creates a GitHub **Release** named `post-...`
-   with `video.mp4` and `post.json` attached.
+1. **Claude** (a scheduled task) makes the video and pushes it to a new branch named
+   `post/<date>-<topic>`, holding `post/video.mp4` and `post/post.json` (see `tools/queue_post.sh`).
 2. That starts the **Publish** workflow, which **waits for your approval**. You get a GitHub
-   notification. Open the release, watch the video, then go to Actions → the waiting run → **Approve**.
-3. The workflow uploads the video to all 4 platforms for that brand and saves the results
-   (`status.json`) to the release. If one platform fails, use **Re-run** and only the failed
-   platform is retried.
+   notification. Open the branch, watch `post/video.mp4`, then go to Actions → the waiting run → **Approve**.
+3. The workflow uploads the video to all 4 platforms for that brand. If everything worked, the
+   branch is deleted. If a platform failed, the results are saved on the branch. Run the workflow
+   by hand with that branch name and only the failed platforms are retried.
 
 ## One-time setup (do this in order)
 
@@ -62,5 +62,5 @@ Because you own the accounts and are an admin of the app, this works without Met
 Edit `config.json` → `disabled_platforms`, e.g. `["youtube", "tiktok"]` while you wait for audits.
 
 ## Retrying
-Actions → **Publish video everywhere** → Run workflow → enter the release tag.
+Actions → **Publish video everywhere** → Run workflow → enter the post branch name.
 Platforms that already succeeded are skipped.
