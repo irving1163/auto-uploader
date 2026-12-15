@@ -41,7 +41,10 @@ jobs:
       - name: Upload to all platforms
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: python publish.py --video post/video.mp4 --post post/post.json --status post/status.json
+        run: |
+          # Public link Instagram downloads the video from (repo must be public)
+          export VIDEO_URL="https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)/post/video.mp4"
+          python publish.py --video post/video.mp4 --post post/post.json --status post/status.json
 
       - name: Save results on the branch (so a retry skips what worked)
         if: failure()

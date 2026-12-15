@@ -1,5 +1,6 @@
 {
   "graph_api_version": "v23.0",
+  "instagram_api_version": "v23.0",
   "youtube_privacy": "private",
   "youtube_category_id": 27,
   "youtube_contains_synthetic_media": false,

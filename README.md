@@ -43,17 +43,19 @@ Use **9:16 (1080×1920) MP4, H.264 + AAC**, 3–90 seconds. That shape works on 
    Until it passes, **uploads are locked private**. Leave `youtube` in `disabled_platforms`
    in `config.json` until then if you don't want private copies.
 
-### 4. Instagram + Facebook (both pages)
-1. Switch both Instagram accounts to **Professional** (Creator or Business) and link each one to its
-   Facebook Page.
-2. developers.facebook.com → Create app → **Business** type. Add the products
-   *Facebook Login for Business* and *Instagram*.
-3. In Graph API Explorer, pick your app, tick the permissions listed in `tools/get_meta_tokens.py`,
-   and generate a token.
-4. Run `python tools/get_meta_tokens.py APP_ID APP_SECRET THAT_TOKEN`.
-5. Secrets for each brand n: `FB_n_PAGE_ID`, `FB_n_PAGE_TOKEN`, `IG_n_USER_ID`, `IG_n_TOKEN`.
+### 4. Instagram + Facebook
+**Instagram** uses *Instagram Login*, so no Facebook Page link is needed.
+1. Switch both Instagram accounts to **Professional** (Creator or Business).
+2. developers.facebook.com → Create app (**Business** type) → add the Instagram use case.
+3. Instagram → **API setup with Instagram business login** → **Generate token** next to each account.
+4. Secrets: `IG_1_TOKEN`, `IG_2_TOKEN`. These tokens last **60 days**, so generate new ones before they run out.
+5. The repo must stay **public**, because Instagram downloads each video from its public GitHub link.
 
-Because you own the accounts and are an admin of the app, this works without Meta App Review.
+**Facebook Pages**
+1. Graph API Explorer → pick your app → tick `pages_show_list`, `pages_read_engagement`, `pages_manage_posts` → Generate token.
+2. Access Token Debugger → **Extend Access Token** → copy the long-lived token.
+3. Graph API Explorer with that token: `me/accounts?fields=id,name,access_token`
+4. Secrets for each brand n: `FB_n_PAGE_ID`, `FB_n_PAGE_TOKEN` (Page tokens from a long-lived user token don't expire).
 
 ### 5. TikTok (both accounts)
 1. developers.tiktok.com → create app → add **Login Kit** + **Content Posting API** (turn on

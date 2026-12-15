@@ -74,42 +74,38 @@ def post_youtube(prefix, video, post):
 
 # -------------------------------------------------------------- Instagram
 def post_instagram(prefix, video, post):
+    """Instagram API with Instagram Login (no Facebook Page needed).
+    Meta downloads the video from a public URL (VIDEO_URL, set by the workflow)."""
     token = secret(f"{prefix}_TOKEN")
-    ig_id = secret(f"{prefix}_USER_ID")
-    size = os.path.getsize(video)
+    video_url = os.environ.get("VIDEO_URL")
+    if not video_url:
+        raise RuntimeError("VIDEO_URL is not set (the workflow sets it to the public video link)")
+    ig = f"https://graph.instagram.com/{CONFIG['instagram_api_version']}"
 
-    # 1) create a resumable Reels container
-    container = check(requests.post(f"{GRAPH}/{ig_id}/media", data={
+    # 1) create a Reels container from the public video URL
+    container = check(requests.post(f"{ig}/me/media", data={
         "media_type": "REELS",
-        "upload_type": "resumable",
+        "video_url": video_url,
         "caption": post.get("caption", post["title"]),
-        "share_to_feed": "true",
         "access_token": token,
     }))
     cid = container["id"]
 
-    # 2) upload the file bytes to Meta
-    with open(video, "rb") as f:
-        check(requests.post(
-            f"https://rupload.facebook.com/ig-api-upload/{CONFIG['graph_api_version']}/{cid}",
-            headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)},
-            data=f,
-        ))
-
-    # 3) wait for Instagram to process it
-    for _ in range(60):
-        status = check(requests.get(f"{GRAPH}/{cid}",
-                                    params={"fields": "status_code,status", "access_token": token}))
-        if status.get("status_code") == "FINISHED":
+    # 2) wait for Instagram to fetch and process it
+    for _ in range(40):
+        time.sleep(15)
+        status = check(requests.get(f"{ig}/{cid}",
+                                    params={"fields": "status_code", "access_token": token}))
+        code = status.get("status_code")
+        if code == "FINISHED":
             break
-        if status.get("status_code") in ("ERROR", "EXPIRED"):
+        if code in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Instagram processing failed: {status}")
-        time.sleep(10)
     else:
         raise RuntimeError("Instagram processing timed out")
 
-    # 4) publish
-    published = check(requests.post(f"{GRAPH}/{ig_id}/media_publish",
+    # 3) publish
+    published = check(requests.post(f"{ig}/me/media_publish",
                                      data={"creation_id": cid, "access_token": token}))
     return {"id": published["id"]}
 
